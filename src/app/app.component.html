@@ -1,0 +1,195 @@
+<app-effects />
+
+<header>
+  <span></span>
+  <nav>
+    @for (n of navs; track n) { <a [href]="'#' + n">{{ n }}</a> }
+    <button class="mode mono" (click)="theme.toggleNeon()" [attr.aria-label]="theme.neon() ? 'Switch to AM routine' : 'Switch to PM routine'">{{ theme.neon() ? '☾ PM' : '☀ AM' }}</button>
+  </nav>
+  <button class="burger" (click)="menu.set(true)" aria-label="Open menu" [attr.aria-expanded]="menu()"><i></i><i></i></button>
+  <svg class="house" [style.transform]="'translateX(' + cycleX() + 'px)'" viewBox="0 0 48 48" fill="none"
+       stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 14V8h5v11"/><path d="M6 24 24 8l18 16"/><path d="M10 22v20h28V22"/>
+    <rect x="20" y="30" width="8" height="12" rx="1.5"/><rect x="12" y="26" width="6" height="6" rx="1" class="lit"/>
+    <circle class="smoke" cx="36.5" cy="6" r="2" fill="currentColor" stroke="none"/>
+    <circle class="smoke s2" cx="36.5" cy="6" r="1.6" fill="currentColor" stroke="none"/>
+  </svg>
+</header>
+
+<!-- phone menu: slide-in sidebar (kept outside the header so it can cover the full screen) -->
+<div class="scrim" [class.show]="menu()" (click)="menu.set(false)"></div>
+<aside class="drawer" [class.open]="menu()" [attr.aria-hidden]="!menu()">
+  <button class="close" (click)="menu.set(false)" aria-label="Close menu">✕</button>
+  @for (n of navs; track n) { <a [href]="'#' + n" (click)="menu.set(false)">{{ n }}</a> }
+  <button class="mode mono" (click)="theme.toggleNeon()">{{ theme.neon() ? '☾ PM routine' : '☀ AM routine' }}</button>
+</aside>
+
+<main id="top">
+  <!-- STEP 01 · CLEANSE -->
+  <section class="hero">
+    <div>
+      <p class="chip mono"><b></b> {{ time() }} in India · {{ status }}</p>
+      <h1>Full-stack code that <em>glows</em>, systems that scale.</h1>
+      <p class="off">off the clock: <span class="pill">{{ typed() }}<u></u></span></p>
+      <p class="sub">I’m Sanju, a full-stack Software Engineer at Infosys with 2+ years of building Spring Boot microservices and Angular apps. I think in systems, solve problems in C++, and ship interfaces that feel as good as the APIs behind them.</p>
+      <div class="btns">
+        <a class="btn p" href="#work">see my routine ↗</a>
+        <a class="btn" href="#contact">book a consult ✉</a>
+        <a class="btn" href="https://drive.google.com/file/d/1O_kXdKHLQHesXjQ8GMD7vsyc-nYgdiY6/view?usp=sharing">resume ↗</a>
+      </div>
+      <div class="shades">
+        <span class="mono">try on a shade</span>
+        @for (s of shades; track s.name) {
+          <button class="sw" [class.on]="theme.current().name === s.name" [style.background]="s.a" [title]="s.name" [attr.aria-label]="s.name" (click)="theme.set(s)"></button>
+        }
+        <span class="mono">{{ theme.current().name }}</span>
+      </div>
+    </div>
+
+    <div class="art">
+      <div class="say" [class.show]="open()">{{ msg() }}</div>
+      <span class="orb o1 mono">C++</span><span class="orb o2 mono">Spring Boot</span><span class="orb o3 mono">Angular</span>
+      <svg class="bottle" viewBox="0 0 200 300" role="button" tabindex="0" aria-label="Open the bottle" (click)="popBottle()" (keydown.enter)="popBottle()">
+        <defs>
+          <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="var(--a)"/><stop offset="1" stop-color="var(--a2)"/></linearGradient>
+          <clipPath id="body"><rect x="45" y="92" width="110" height="190" rx="42"/></clipPath>
+        </defs>
+        <g class="cap" [class.open]="open()">
+          <rect x="80" y="18" width="40" height="14" rx="6" fill="var(--ink)"/>
+          <rect x="96" y="30" width="8" height="20" fill="var(--ink)"/>
+          <rect x="70" y="48" width="60" height="32" rx="9" fill="var(--ink)"/>
+          <rect x="76" y="56" width="48" height="4" rx="2" fill="#fff" opacity=".25"/>
+        </g>
+        <rect x="84" y="78" width="32" height="16" rx="4" fill="var(--glass)" stroke="var(--line)" stroke-width="2"/>
+        <rect x="45" y="92" width="110" height="190" rx="42" fill="var(--glass)" stroke="var(--line)" stroke-width="2"/>
+        <g clip-path="url(#body)">
+          <path class="wave" fill="url(#g)" opacity=".85" d="M9 150 q18 -12 36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0 V290 H9Z"/>
+          <circle class="bub" cx="75" cy="260" r="5" fill="#fff" opacity=".6"/><circle class="bub b2" cx="120" cy="270" r="4" fill="#fff" opacity=".6"/><circle class="bub b3" cx="98" cy="275" r="3" fill="#fff" opacity=".6"/>
+        </g>
+        <rect x="56" y="110" width="8" height="70" rx="4" fill="#fff" opacity=".45"/>
+        <g class="eyes"><circle cx="82" cy="190" r="8" fill="#fff"/><circle cx="118" cy="190" r="8" fill="#fff"/><circle cx="84" cy="192" r="4" fill="#06231b"/><circle cx="120" cy="192" r="4" fill="#06231b"/></g>
+        @if (open()) { <ellipse cx="100" cy="214" rx="9" ry="10" fill="#06231b"/> } @else { <path d="M88 212q12 10 24 0" stroke="#06231b" stroke-width="3" fill="none" stroke-linecap="round"/> }
+        <text x="100" y="250" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" font-weight="700" letter-spacing="2" fill="#06231b">CHILL PILL</text>
+      </svg>
+      <div class="shadow"></div>
+    </div>
+  </section>
+
+  <div class="ribbon" aria-hidden="true"><div class="track mono">
+    @for (i of [1,2]; track i) { <span>hydrate</span><i>✦</i><span>debug</span><i>✦</i><span>exfoliate</span><i>✦</i><span>refactor</span><i>✦</i><span>moisturize</span><i>✦</i><span>deploy</span><i>✦</i><span>SPF 50 code reviews</span><i>✦</i> }
+  </div></div>
+
+  <!-- SKIN ANALYSIS -->
+  <section class="wrap">
+    <p class="mono step">Skin analysis</p><h2>My code, scanned.</h2>
+    <div class="grid6 r">
+      @for (s of stats; track s.label) {
+        <article class="card ring" reveal>
+          <div class="dial"><svg viewBox="0 0 80 80"><circle class="trk" cx="40" cy="40" r="34"/><circle class="bar" cx="40" cy="40" r="34" [style.--v]="s.v"/></svg><b>{{ s.num }}</b></div>
+          <span class="mono">{{ s.label }}</span><small>{{ s.note }}</small>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- ACTIVE FORMULAS -->
+    <section id="skills" class="wrap">
+      <p class="mono step">Active formulas</p><h2>Full-stack, with strong fundamentals.</h2>
+      <div class="grid6">
+        @for (t of tracks; track t.title) {
+          <article class="card fm" reveal>
+            <span class="ico">{{ t.icon }}</span><h3>{{ t.title }}</h3><p class="mut">{{ t.desc }}</p>
+            <div class="tags">@for (x of t.tags; track x) { <span>{{ x }}</span> }</div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <!-- INGREDIENTS -->
+  <section class="wrap">
+    <p class="mono step">Ingredients</p><h2>What’s inside.</h2>
+    <article class="card label" reveal>
+      <div class="mono hd">Ingredients · listed in order of concentration</div>
+      <p class="inci">
+        @for (k of skills; track k; let l = $last) { <span>{{ k }}</span>@if (!l) { <em>,</em> } }
+      </p>
+      <div class="free"><span class="mono">Free from</span>
+        @for (f of free; track f) { <span class="tag">✕ {{ f }}</span> }
+      </div>
+    </article>
+  </section>
+
+  <!-- STEP 02 · TREAT -->
+  <section id="work" class="wrap">
+    <p class="mono step">Step 02 · Treat</p><h2>Where I’ve worked.</h2>
+
+    <article class="card ba" reveal>
+      <div class="mono hd">Treatment result · average API response time</div>
+      <div class="stage">
+        <div class="pane before"><b>240ms</b><span>before · slow queries, missing indexes</span></div>
+        <div class="pane after" [style.clip-path]="'inset(0 0 0 ' + pos() + '%)'"><b>180ms</b><span>after · tuned SQL indexes &amp; JPA queries</span></div>
+        <div class="handle" [style.left.%]="pos()"><i>⇄</i></div>
+        <input type="range" min="5" max="95" [value]="pos()" (input)="pos.set(+$any($event.target).value)" aria-label="Before and after slider">
+      </div>
+      <small class="mut">Drag the slider. Same endpoints, up to 25% faster under production load.</small>
+    </article>
+
+    <div class="tl">
+      @for (w of work; track w.role) {
+        <article class="card" reveal>
+          <h3>{{ w.role }}</h3><div class="meta mono">{{ w.meta }}</div>
+          <ul>@for (p of w.points; track p) { <li>{{ p }}</li> }</ul>
+          <div class="tags">@for (t of w.tags; track t) { <span>{{ t }}</span> }</div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- STEP 03 · LEARN -->
+  <section id="study" class="wrap">
+    <p class="mono step">Step 03 · Prescription</p><h2>Learning &amp; wins.</h2>
+    <div class="grid">
+      @for (s of study; track s.title) {
+        <article class="card" reveal><h3>{{ s.title }}</h3><div class="meta mono">{{ s.meta }}</div><p class="mut">{{ s.desc }}</p></article>
+      }
+    </div>
+    <article class="card shelf" reveal>
+      <div class="meta mono">awards shelf</div>
+      <div class="tags">@for (w of wins; track w) { <span>🏅 {{ w }}</span> }</div>
+    </article>
+  </section>
+
+  <!-- STEP 04 · MOISTURIZE -->
+  <section id="projects" class="wrap">
+    <p class="mono step">Step 04 · Moisturize</p><h2>Products I’ve made.</h2>
+    <div class="grid">
+      @for (p of projects; track p.title) {
+        <article class="card prod hover" reveal>
+          <div class="top"><span class="badge mono">{{ p.tag }}</span><span class="spf mono">TESTED ✓</span></div>
+          <h3>{{ p.title }}</h3>
+          <div class="sku mono">{{ p.sku }}</div>
+          <p class="mut">{{ p.desc }}</p>
+          <div class="mono use">how to use</div><p class="mut" style="margin:0">{{ p.use }}</p>
+          <div class="tags">@for (t of p.tech; track t) { <span>{{ t }}</span> }</div>
+            @if (p.url) { <a class="btn sm" [href]="p.url" target="_blank" rel="noopener">view code ↗</a> }
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- STEP 05 · PROTECT -->
+  <section id="contact" class="wrap">
+    <p class="mono step">Step 05 · Protect</p><h2>Book a consultation.</h2>
+    <article class="card consult" reveal>
+      <p class="big">Got a backend puzzle, a team to join, or a coffee to share?</p>
+      <p class="mut">Patch-test me with a hello. I reply fast.</p>
+      <div class="btns">
+        @for (l of links; track l.label) { <a class="btn" [class.p]="$first" [href]="l.url" target="_blank" rel="noopener">{{ l.label }} ↗</a> }
+      </div>
+    </article>
+  </section>
+</main>
+<footer class="mono">© 2026 Sanju · made with Angular &amp; a little SPF</footer>
+
+<button class="mini" (click)="nextShade()" title="psst… click me" aria-label="Next shade">🧴</button>
+@if (toast()) { <div class="toast">{{ toast() }}</div> }
